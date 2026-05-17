@@ -1,7 +1,29 @@
 # Verification artifacts for "Fitch's Paradox: An Axiomatic Approach"
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20253633.svg)](https://doi.org/10.5281/zenodo.20253633)
+
 Prover9 / Mace4 input files that verify each of the 18 theorems of the paper
 *Fitch's Paradox: An Axiomatic Approach* by Shawn Standefer and Branden Fitelson.
+
+## Citation
+
+If you use these artifacts, please cite the archive:
+
+> Standefer, S. & Fitelson, B. (2026). *Verification artifacts for "Fitch's Paradox: An Axiomatic Approach"* (Version 1.0.1) \[Software\]. Zenodo. https://doi.org/10.5281/zenodo.20253633
+
+BibTeX:
+
+```bibtex
+@software{standefer_fitelson_fitch_2026,
+  author    = {Standefer, Shawn and Fitelson, Branden},
+  title     = {Verification artifacts for ``Fitch's Paradox: An Axiomatic Approach''},
+  year      = {2026},
+  version   = {1.0.1},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.20253633},
+  url       = {https://doi.org/10.5281/zenodo.20253633}
+}
+```
 
 ## Contents
 
