@@ -1,0 +1,148 @@
+% Vampire proof verification via Prover9 hint-guided binary resolution
+%
+% Run with: prover9 < this_file.in
+
+clear(auto).
+set(prolog_style_variables).
+clear(auto_inference).
+set(binary_resolution).
+set(paramodulation).                 % equational reasoning
+set(para_from_vars).
+assign(order, kbo).                  % match Vampire's default term ordering
+assign(literal_selection, none).      % CRITICAL for Vampire proof replay
+clear(ordered_res).                  % allow resolution on any literal
+set(unit_deletion).                  % CRITICAL: Vampire uses implicit subsumption resolution
+set(restrict_denials).                % confine denial-derived clauses; force forward proof
+assign(max_megs, 4000).
+assign(max_proofs, 1).
+assign(max_given, 100000).
+assign(max_seconds, 600).
+clear(print_given).
+clear(print_kept).
+set(breadth_first_hints).             % weight 0 for hint-matching clauses
+
+formulas(usable).
+  -thm(o(n(p),k(p))).  % cnf(129)
+end_of_list.
+
+formulas(sos).
+  thm(top).  % cnf(127)
+  (X0=n(n(X0))).  % cnf(130)
+  (X0=o(X0,X0)).  % cnf(131)
+  (X0=o(X0,bot)).  % cnf(132)
+  (X0=a(X0,X0)).  % cnf(133)
+  (X0=a(X0,top)).  % cnf(134)
+  (top=o(X0,top)).  % cnf(135)
+  (bot=a(X0,bot)).  % cnf(136)
+  (k(X0)=k(k(X0))).  % cnf(137)
+  (b(X0)=b(b(X0))).  % cnf(138)
+  (b(X0)=n(b(n(b(X0))))).  % cnf(139)
+  thm(i(X0,k(n(k(n(X0)))))).  % cnf(140)
+  thm(i(X0,b(n(b(n(X0)))))).  % cnf(141)
+  thm(i(X0,n(b(n(k(X0)))))).  % cnf(142)
+  thm(i(X0,i(X0,X0))).  % cnf(143)
+  thm(i(k(X0),X0)).  % cnf(144)
+  thm(i(n(n(X0)),X0)).  % cnf(147)
+  thm(b(X0)) | -thm(X0).  % cnf(148)
+  (X0=o(X0,a(X0,X1))).  % cnf(149)
+  (X0=a(X0,o(X0,X1))).  % cnf(150)
+  (b(a(X0,X1))=a(b(X0),b(X1))).  % cnf(151)
+  (n(o(X0,X1))=a(n(X0),n(X1))).  % cnf(152)
+  (n(a(X0,X1))=o(n(X0),n(X1))).  % cnf(153)
+  (o(X0,X1)=o(X1,X0)).  % cnf(154)
+  (a(X0,X1)=a(X1,X0)).  % cnf(156)
+  thm(o(X0,i(X0,X1))).  % cnf(157)
+  thm(i(X1,o(X0,X1))).  % cnf(158)
+  thm(i(X0,o(X0,X1))).  % cnf(159)
+  thm(i(X0,i(i(X0,X1),X1))).  % cnf(160)
+  thm(i(k(i(X0,X1)),i(k(X0),k(X1)))).  % cnf(162)
+  thm(i(b(o(X0,X1)),o(b(X0),n(b(n(X1)))))).  % cnf(163)
+  thm(i(b(i(X0,X1)),i(b(X0),b(X1)))).  % cnf(164)
+  thm(i(a(X0,X1),X1)).  % cnf(165)
+  thm(i(a(X0,X1),X0)).  % cnf(166)
+  thm(i(a(k(X0),k(X1)),k(a(X0,X1)))).  % cnf(167)
+  thm(i(i(X0,n(X1)),i(X1,n(X0)))).  % cnf(169)
+  thm(a(i(k(X0),k(X1)),i(k(X1),k(X0)))) | -thm(a(i(X0,X1),i(X1,X0))).  % cnf(170)
+  thm(a(X0,X1)) | -thm(X0) | -thm(X1).  % cnf(171)
+  thm(X1) | -thm(i(X0,X1)) | -thm(X0).  % cnf(172)
+  (o(X0,o(X1,X2))=o(o(X0,X1),X2)).  % cnf(173)
+  (o(X0,a(X1,X2))=a(o(X0,X1),o(X0,X2))).  % cnf(174)
+  (o(a(X0,X1),a(X0,X2))=a(X0,o(X1,X2))).  % cnf(175)
+  (a(X0,a(X1,X2))=a(a(X0,X1),X2)).  % cnf(176)
+  thm(i(a(i(X0,X1),i(X0,X2)),i(X0,a(X1,X2)))).  % cnf(178)
+  thm(i(a(i(X0,X2),i(X1,X2)),i(o(X0,X1),X2))).  % cnf(179)
+  thm(i(i(X0,X1),i(i(X1,X2),i(X0,X2)))).  % cnf(180)
+end_of_list.
+
+formulas(hints).
+n(o(A,n(B))) = a(n(A),B).
+n(a(n(A),B)) = o(A,n(B)).
+o(bot,A) = A.
+thm(i(bot,A)).
+thm(i(A,top)).
+thm(i(a(k(A),k(B)),k(a(k(A),B)))).
+thm(i(i(A,B),i(n(B),n(A)))).
+thm(i(i(n(A),n(B)),i(B,A))).
+thm(i(A,n(B))) | -thm(i(B,n(A))).
+thm(A) | -thm(a(A,B)).
+thm(i(k(A),k(B))) | -thm(k(i(A,B))).
+thm(i(i(A,B),B)) | -thm(A).
+thm(k(n(k(n(A))))) | -thm(A).
+thm(A) | -thm(i(o(B,i(B,C)),A)).
+thm(A) | -thm(i(b(B),A)) | -thm(B).
+thm(i(o(A,B),C)) | -thm(a(i(A,C),i(B,C))).
+thm(i(i(A,B),i(C,B))) | -thm(i(C,A)).
+a(n(bot),A) = A.
+thm(i(k(A),k(a(A,k(A))))).
+thm(i(n(A),n(B))) | -thm(i(B,A)).
+thm(i(b(n(k(A))),n(A))).
+thm(i(k(A),k(B))) | -thm(a(i(A,B),i(B,A))).
+thm(i(o(A,B),C)) | -thm(i(A,C)) | -thm(i(B,C)).
+-thm(i(A,B)) | thm(i(A,C)) | -thm(i(B,C)).
+n(bot) = top.
+thm(i(b(n(k(n(A)))),A)).
+thm(i(k(A),k(B))) | -thm(i(A,B)) | -thm(i(B,A)).
+thm(i(o(A,B),o(C,A))) | -thm(i(B,o(C,A))).
+thm(i(k(A),B)) | -thm(i(k(a(A,k(A))),B)).
+thm(i(i(n(A),n(B)),C)) | -thm(i(i(B,A),C)).
+thm(i(A,B)) | -thm(i(top,B)).
+thm(i(i(A,B),C)) | -thm(i(i(i(B,D),i(A,D)),C)).
+thm(i(A,B)) | -thm(i(i(i(A,C),C),B)).
+thm(i(k(A),B)) | -thm(i(A,B)).
+thm(i(A,B)) | -thm(i(i(A,A),B)).
+-thm(i(A,B)) | thm(i(A,o(B,C))).
+n(top) = bot.
+thm(A) | -thm(n(k(n(A)))).
+-thm(i(i(A,B),o(C,A))) | thm(o(C,A)).
+thm(i(k(A),a(A,k(A)))).
+thm(i(i(A,B),i(A,C))) | -thm(i(B,C)).
+thm(i(A,i(B,C))) | -thm(i(B,i(A,C))).
+thm(i(k(bot),A)).
+-thm(i(i(top,top),A)) | thm(i(B,A)).
+thm(k(n(k(bot)))).
+thm(A) | -thm(i(B,n(k(n(A))))) | -thm(B).
+thm(o(A,B)) | -thm(i(i(B,C),A)).
+thm(i(i(A,bot),i(A,B))).
+thm(i(A,n(k(bot)))).
+thm(i(A,i(B,top))).
+thm(A) | -thm(i(k(n(k(bot))),A)).
+thm(A) | -thm(n(B)) | -thm(i(k(n(A)),B)).
+thm(o(A,n(B))) | -thm(i(i(C,B),A)).
+thm(i(i(top,n(A)),i(A,B))).
+thm(i(A,B)) | -thm(i(i(C,top),B)).
+thm(k(A)) | -thm(i(n(k(bot)),A)).
+thm(A) | -thm(o(A,n(k(n(A))))).
+thm(o(i(A,B),n(C))) | -thm(i(C,B)).
+-thm(i(A,i(top,n(B)))) | thm(i(A,i(B,C))).
+thm(i(A,B)) | -thm(i(i(i(top,C),i(D,C)),B)).
+-thm(i(k(n(i(A,B))),B)) | thm(i(A,B)).
+thm(i(A,i(n(i(B,C)),n(i(top,C))))).
+thm(i(n(i(A,B)),i(C,n(i(top,B))))).
+thm(i(n(i(A,B)),i(i(top,B),C))).
+thm(i(n(i(i(top,A),B)),i(C,A))).
+thm(i(A,i(n(i(i(top,B),C)),B))).
+thm(k(i(n(i(i(top,A),B)),A))).
+thm(i(k(n(i(i(top,A),B))),k(A))).
+thm(i(i(top,A),k(A))).
+thm(o(n(A),k(A))).
+end_of_list.

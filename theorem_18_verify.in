@@ -1,0 +1,226 @@
+% ====================================================================
+% Theorem 18 -- Mace4 verification of countermodel
+%
+% Positive B + (Int4)-(Int5) + A->(B->B) + (N1)-(N8) + (K1)-(K10) + box-neg-K(A & neg-KA)
+% does NOT have neg-KA -> neg-A (FP4) as a theorem.
+% Negation is DEFINED: neg-X = i(X,f).
+% Domain: {0,...,6}  (lattice, not linearly ordered)
+% Designated (thm-true): {2}
+% f=0, p=1
+% Counterexample: i(i(k(1),0),i(1,0)) = i(3,0) = 1, thm(1)=F
+% ====================================================================
+%
+% NOTATION:
+%   thm(X)  = X is provable / a theorem
+%   i(X,Y)  = X -> Y   (implication)
+%   o(X,Y)  = X v Y    (disjunction)
+%   a(X,Y)  = X & Y    (conjunction)
+%   f       = falsity constant (negation defined as i(X,f))
+%   b(X)    = []X       (necessity)
+%   k(X)    = KX        (knowledge)
+%
+% ====================================================================
+
+assign(domain_size, 7).
+
+formulas(assumptions).
+
+% ==================================================
+% HARD-CODED INTERPRETATION (from theorem_18.out, 0-indexed)
+% ==================================================
+
+% --- constants ---
+p = 1.
+f = 0.
+
+% --- thm (unary relation): designated = {2} ---
+-thm(0).
+-thm(1).
+ thm(2).
+-thm(3).
+-thm(4).
+-thm(5).
+-thm(6).
+
+% --- b (box, unary function) ---
+b(0) = 0.
+b(1) = 5.
+b(2) = 2.
+b(3) = 3.
+b(4) = 6.
+b(5) = 5.
+b(6) = 6.
+
+% --- k (knowledge, unary function) ---
+k(0) = 0.
+k(1) = 5.
+k(2) = 2.
+k(3) = 3.
+k(4) = 6.
+k(5) = 5.
+k(6) = 6.
+
+% --- i (implication, binary function) ---
+%        0  1  2  3  4  5  6
+i(0,0) = 2. i(0,1) = 2. i(0,2) = 2. i(0,3) = 2. i(0,4) = 2. i(0,5) = 2. i(0,6) = 2.
+i(1,0) = 0. i(1,1) = 2. i(1,2) = 2. i(1,3) = 0. i(1,4) = 2. i(1,5) = 6. i(1,6) = 6.
+i(2,0) = 0. i(2,1) = 1. i(2,2) = 2. i(2,3) = 0. i(2,4) = 1. i(2,5) = 5. i(2,6) = 5.
+i(3,0) = 1. i(3,1) = 1. i(3,2) = 2. i(3,3) = 2. i(3,4) = 2. i(3,5) = 1. i(3,6) = 2.
+i(4,0) = 0. i(4,1) = 1. i(4,2) = 2. i(4,3) = 0. i(4,4) = 2. i(4,5) = 5. i(4,6) = 6.
+i(5,0) = 3. i(5,1) = 2. i(5,2) = 2. i(5,3) = 3. i(5,4) = 2. i(5,5) = 2. i(5,6) = 2.
+i(6,0) = 0. i(6,1) = 1. i(6,2) = 2. i(6,3) = 3. i(6,4) = 2. i(6,5) = 1. i(6,6) = 2.
+
+% --- a (conjunction = meet) ---
+%        0  1  2  3  4  5  6
+a(0,0) = 0. a(0,1) = 0. a(0,2) = 0. a(0,3) = 0. a(0,4) = 0. a(0,5) = 0. a(0,6) = 0.
+a(1,0) = 0. a(1,1) = 1. a(1,2) = 1. a(1,3) = 0. a(1,4) = 1. a(1,5) = 5. a(1,6) = 5.
+a(2,0) = 0. a(2,1) = 1. a(2,2) = 2. a(2,3) = 3. a(2,4) = 4. a(2,5) = 5. a(2,6) = 6.
+a(3,0) = 0. a(3,1) = 0. a(3,2) = 3. a(3,3) = 3. a(3,4) = 3. a(3,5) = 0. a(3,6) = 3.
+a(4,0) = 0. a(4,1) = 1. a(4,2) = 4. a(4,3) = 3. a(4,4) = 4. a(4,5) = 5. a(4,6) = 6.
+a(5,0) = 0. a(5,1) = 5. a(5,2) = 5. a(5,3) = 0. a(5,4) = 5. a(5,5) = 5. a(5,6) = 5.
+a(6,0) = 0. a(6,1) = 5. a(6,2) = 6. a(6,3) = 3. a(6,4) = 6. a(6,5) = 5. a(6,6) = 6.
+
+% --- o (disjunction = join) ---
+%        0  1  2  3  4  5  6
+o(0,0) = 0. o(0,1) = 1. o(0,2) = 2. o(0,3) = 3. o(0,4) = 4. o(0,5) = 5. o(0,6) = 6.
+o(1,0) = 1. o(1,1) = 1. o(1,2) = 2. o(1,3) = 4. o(1,4) = 4. o(1,5) = 1. o(1,6) = 4.
+o(2,0) = 2. o(2,1) = 2. o(2,2) = 2. o(2,3) = 2. o(2,4) = 2. o(2,5) = 2. o(2,6) = 2.
+o(3,0) = 3. o(3,1) = 4. o(3,2) = 2. o(3,3) = 3. o(3,4) = 4. o(3,5) = 6. o(3,6) = 6.
+o(4,0) = 4. o(4,1) = 4. o(4,2) = 2. o(4,3) = 4. o(4,4) = 4. o(4,5) = 4. o(4,6) = 4.
+o(5,0) = 5. o(5,1) = 1. o(5,2) = 2. o(5,3) = 6. o(5,4) = 4. o(5,5) = 5. o(5,6) = 6.
+o(6,0) = 6. o(6,1) = 4. o(6,2) = 2. o(6,3) = 6. o(6,4) = 4. o(6,5) = 6. o(6,6) = 6.
+
+% ==================================================
+% LATTICE CONSTRAINTS (a=meet, o=join)
+% ==================================================
+
+all x (a(x,x) = x).
+all x (o(x,x) = x).
+all x all y (a(x,y) = a(y,x)).
+all x all y (o(x,y) = o(y,x)).
+all x all y all z (a(x,a(y,z)) = a(a(x,y),z)).
+all x all y all z (o(x,o(y,z)) = o(o(x,y),z)).
+all x all y (a(x,o(x,y)) = x).
+all x all y (o(x,a(x,y)) = x).
+
+% ==================================================
+% AXIOMS TO VERIFY
+% (Intuitionistic setting: negation defined as i(X,f))
+% ==================================================
+
+% --- Positive B: axiom schemas (no B7, no B10) ---
+
+% (B1) A -> A
+all x thm(i(x,x)).
+
+% (B2) A & B -> A,  A & B -> B
+all x all y thm(i(a(x,y),x)).
+all x all y thm(i(a(x,y),y)).
+
+% (B3) ((A -> B) & (A -> C)) -> (A -> (B & C))
+all x all y all z thm(i(a(i(x,y),i(x,z)),i(x,a(y,z)))).
+
+% (B4) A -> A v B,  B -> A v B
+all x all y thm(i(x,o(x,y))).
+all x all y thm(i(y,o(x,y))).
+
+% (B5) ((A -> C) & (B -> C)) -> ((A v B) -> C)
+all x all y all z thm(i(a(i(x,z),i(y,z)),i(o(x,y),z))).
+
+% (B6) A & (B v C) -> (A & B) v (A & C)
+all x all y all z thm(i(a(x,o(y,z)),o(a(x,y),a(x,z)))).
+
+% --- Positive B: rules ---
+
+% (B8) Modus ponens
+all x all y ((thm(x) & thm(i(x,y))) -> thm(y)).
+
+% (B9) Adjunction
+all x all y ((thm(x) & thm(y)) -> thm(a(x,y))).
+
+% (B11) Rule prefixing
+all x all y all z (thm(i(x,y)) -> thm(i(i(z,x),i(z,y)))).
+
+% (B12) Rule suffixing
+all x all y all z (thm(i(x,y)) -> thm(i(i(y,z),i(x,z)))).
+
+% --- Intuitionistic axioms (Int4-Int5) [NO Int1, NO Int2, NO Int3] ---
+
+% (Int4) Contraction: (A -> (A -> B)) -> (A -> B)
+all x all y thm(i(i(x,i(x,y)),i(x,y))).
+
+% (Int5) EFQ: f -> A
+all x thm(i(f,x)).
+
+% --- Weak weakening: A -> (B -> B) ---
+all x all y thm(i(x,i(y,y))).
+
+% --- Alethic modal principles (N1-N8) [negation = i(X,f)] ---
+
+% (N1) Necessitation
+all x (thm(x) -> thm(b(x))).
+
+% (N2) T: []A -> A
+all x thm(i(b(x),x)).
+
+% (N3) 4: []A -> [][]A
+all x thm(i(b(x),b(b(x)))).
+
+% (N4) B: A -> []([]( A -> f) -> f)
+all x thm(i(x,b(i(b(i(x,f)),f)))).
+
+% (N5) K: [](A -> B) -> ([]A -> []B)
+all x all y thm(i(b(i(x,y)),i(b(x),b(y)))).
+
+% (N6) &[]: ([]A & []B) -> [](A & B)
+all x all y thm(i(a(b(x),b(y)),b(a(x,y)))).
+
+% (N7) MC: [](A v B) -> ([]A v ([](B -> f) -> f))
+all x all y thm(i(b(o(x,y)),o(b(x),i(b(i(y,f)),f)))).
+
+% (N8) Mono: thm(A -> B) -> thm([]A -> []B)
+all x all y (thm(i(x,y)) -> thm(i(b(x),b(y)))).
+
+% --- Epistemic principles (K1-K10) [negation = i(X,f)] ---
+
+% (K1) T: KA -> A
+all x thm(i(k(x),x)).
+
+% (K2) 4: KA -> KKA
+all x thm(i(k(x),k(k(x)))).
+
+% (K3) B: A -> K((K(A -> f)) -> f)
+all x thm(i(x,k(i(k(i(x,f)),f)))).
+
+% (K4) &K: (KA & KB) -> K(A & B)
+all x all y thm(i(a(k(x),k(y)),k(a(x,y)))).
+
+% (K5) K: K(A -> B) -> (KA -> KB)
+all x all y thm(i(k(i(x,y)),i(k(x),k(y)))).
+
+% (K6) Nec: thm(A) -> thm(KA)
+all x (thm(x) -> thm(k(x))).
+
+% (K7) MC: K(A v B) -> (KA v (K(B -> f) -> f))
+all x all y thm(i(k(o(x,y)),o(k(x),i(k(i(y,f)),f)))).
+
+% (K8) Mono: thm(A -> B) -> thm(KA -> KB)
+all x all y (thm(i(x,y)) -> thm(i(k(x),k(y)))).
+
+% (K9) []((KA & (KA -> f)) -> f)
+all x thm(b(i(a(k(x),i(k(x),f)),f))).
+
+% (K10) A -> ([](KA -> f) -> f)
+all x thm(i(x,i(b(i(k(x),f)),f))).
+
+% --- Additional axiom: [](K(A & (KA -> f)) -> f) ---
+all x thm(b(i(k(a(x,i(k(x),f))),f))).
+
+% ==================================================
+% NEGATED CONJECTURE (should hold in countermodel)
+% ==================================================
+
+% FP4 fails: (KA -> f) -> (A -> f) is NOT a theorem
+-(thm(i(i(k(p),f),i(p,f)))).
+
+end_of_list.
