@@ -1,0 +1,238 @@
+% ====================================================================
+% Theorem 8b (Theorem:RWWeakeningFP1) -- Mace4 verification of countermodel
+%
+% Same logic as Theorem 8 (RW + A->(B->A) + (N1)-(N8) + (K1)-(K8),(K10)),
+% but proves the implicational forms also fail:
+%   FP1: A -> KA           is NOT a theorem
+%   FP3: A -> ~~KA         is NOT a theorem
+%   FP4: ~KA -> ~A         is NOT a theorem
+%
+% Discovered with Paradox by Shawn Standefer; 5-element countermodel
+% reproduced as Table:RWWeakeningFP1 in the paper.
+%
+% PAPER VALUES:   V = {1,2,3,4,5}, designated = {3}
+% PAPER ORDER:    4 < 2 < 1 < 5 < 3
+%
+% RELABELING to natural order 0<1<2<3<4 (Mace4 standard):
+%   paper 4 -> mace4 0  (bottom)
+%   paper 2 -> mace4 1
+%   paper 1 -> mace4 2
+%   paper 5 -> mace4 3
+%   paper 3 -> mace4 4  (top, designated)
+%
+% Counterexample: paper p=1, i.e. mace4 p=2
+%   FP1: i(2, k(2)) = i(2, 1) = 2, thm(2)=F
+%   FP3: i(2, n(n(k(2)))) = i(2, n(n(1))) = i(2, n(3)) = i(2, 1) = 2, thm(2)=F
+%   FP4: i(n(k(2)), n(2)) = i(n(1), 2) = i(3, 2) = 2, thm(2)=F
+% ====================================================================
+%
+% NOTATION:
+%   thm(X)  = X is provable / a theorem
+%   i(X,Y)  = X -> Y   (implication)
+%   o(X,Y)  = X v Y    (disjunction)
+%   a(X,Y)  = X & Y    (conjunction)
+%   n(X)    = ~X        (negation)
+%   b(X)    = []X       (necessity)
+%   k(X)    = KX        (knowledge)
+%
+% ====================================================================
+
+assign(domain_size, 5).
+
+formulas(assumptions).
+
+% ==================================================
+% HARD-CODED INTERPRETATION (relabeled to natural order)
+% ==================================================
+
+% --- constant p ---
+p = 2.
+
+% --- thm (unary relation): designated = {4} ---
+-thm(0).
+-thm(1).
+-thm(2).
+-thm(3).
+ thm(4).
+
+% --- n (negation, unary function) ---
+n(0) = 4.
+n(1) = 3.
+n(2) = 2.
+n(3) = 1.
+n(4) = 0.
+
+% --- b (box, unary function) ---
+b(0) = 0.
+b(1) = 0.
+b(2) = 2.
+b(3) = 2.
+b(4) = 4.
+
+% --- k (knowledge, unary function) ---
+k(0) = 0.
+k(1) = 1.
+k(2) = 1.
+k(3) = 3.
+k(4) = 4.
+
+% --- i (implication, binary function) ---
+%        0  1  2  3  4
+i(0,0) = 4. i(0,1) = 4. i(0,2) = 4. i(0,3) = 4. i(0,4) = 4.
+i(1,0) = 3. i(1,1) = 4. i(1,2) = 4. i(1,3) = 4. i(1,4) = 4.
+i(2,0) = 2. i(2,1) = 2. i(2,2) = 4. i(2,3) = 4. i(2,4) = 4.
+i(3,0) = 1. i(3,1) = 1. i(3,2) = 2. i(3,3) = 4. i(3,4) = 4.
+i(4,0) = 0. i(4,1) = 1. i(4,2) = 2. i(4,3) = 3. i(4,4) = 4.
+
+% --- a (conjunction) = min, o (disjunction) = max from linear order 0<1<...<4 ---
+a(0,0) = 0. a(0,1) = 0. a(0,2) = 0. a(0,3) = 0. a(0,4) = 0.
+a(1,0) = 0. a(1,1) = 1. a(1,2) = 1. a(1,3) = 1. a(1,4) = 1.
+a(2,0) = 0. a(2,1) = 1. a(2,2) = 2. a(2,3) = 2. a(2,4) = 2.
+a(3,0) = 0. a(3,1) = 1. a(3,2) = 2. a(3,3) = 3. a(3,4) = 3.
+a(4,0) = 0. a(4,1) = 1. a(4,2) = 2. a(4,3) = 3. a(4,4) = 4.
+
+o(0,0) = 0. o(0,1) = 1. o(0,2) = 2. o(0,3) = 3. o(0,4) = 4.
+o(1,0) = 1. o(1,1) = 1. o(1,2) = 2. o(1,3) = 3. o(1,4) = 4.
+o(2,0) = 2. o(2,1) = 2. o(2,2) = 2. o(2,3) = 3. o(2,4) = 4.
+o(3,0) = 3. o(3,1) = 3. o(3,2) = 3. o(3,3) = 3. o(3,4) = 4.
+o(4,0) = 4. o(4,1) = 4. o(4,2) = 4. o(4,3) = 4. o(4,4) = 4.
+
+% ==================================================
+% LINEAR ORDER CONSTRAINTS (a=min, o=max)
+% ==================================================
+
+all x all y (a(x,y) = x | a(x,y) = y).
+all x all y (a(x,y) = a(y,x)).
+all x all y (a(x,y) = x -> o(x,y) = y).
+all x all y (a(x,y) = y -> o(x,y) = x).
+all x all y all z ((a(x,y) = x & a(y,z) = y) -> a(x,z) = x).
+
+% ==================================================
+% AXIOMS TO VERIFY
+% ==================================================
+
+% --- Base logic B: axiom schemas ---
+
+% (B1) A -> A
+all x thm(i(x,x)).
+
+% (B2) A & B -> A,  A & B -> B
+all x all y thm(i(a(x,y),x)).
+all x all y thm(i(a(x,y),y)).
+
+% (B3) ((A -> B) & (A -> C)) -> (A -> (B & C))
+all x all y all z thm(i(a(i(x,y),i(x,z)),i(x,a(y,z)))).
+
+% (B4) A -> A v B,  B -> A v B
+all x all y thm(i(x,o(x,y))).
+all x all y thm(i(y,o(x,y))).
+
+% (B5) ((A -> C) & (B -> C)) -> ((A v B) -> C)
+all x all y all z thm(i(a(i(x,z),i(y,z)),i(o(x,y),z))).
+
+% (B6) A & (B v C) -> (A & B) v (A & C)
+all x all y all z thm(i(a(x,o(y,z)),o(a(x,y),a(x,z)))).
+
+% (B7) ~~A -> A
+all x thm(i(n(n(x)),x)).
+
+% --- Base logic B: rules ---
+
+% (B8) Modus ponens
+all x all y ((thm(x) & thm(i(x,y))) -> thm(y)).
+
+% (B9) Adjunction
+all x all y ((thm(x) & thm(y)) -> thm(a(x,y))).
+
+% (B10) Rule contraposition
+all x all y (thm(i(x,n(y))) -> thm(i(y,n(x)))).
+
+% (B11) Rule prefixing
+all x all y all z (thm(i(x,y)) -> thm(i(i(z,x),i(z,y)))).
+
+% (B12) Rule suffixing
+all x all y all z (thm(i(x,y)) -> thm(i(i(y,z),i(x,z)))).
+
+% --- RW extensions (R1-R3) ---
+
+% (R1) Contraposition: (A -> ~B) -> (B -> ~A)
+all x all y thm(i(i(x,n(y)),i(y,n(x)))).
+
+% (R2) Suffixing: (A -> B) -> ((B -> C) -> (A -> C))
+all x all y all z thm(i(i(x,y),i(i(y,z),i(x,z)))).
+
+% (R3) Assertion: A -> ((A -> B) -> B)
+all x all y thm(i(x,i(i(x,y),y))).
+
+% --- Weakening: A -> (B -> A) ---
+all x all y thm(i(x,i(y,x))).
+
+% --- Alethic modal principles (N1-N8) ---
+
+% (N1) Necessitation
+all x (thm(x) -> thm(b(x))).
+
+% (N2) T: []A -> A
+all x thm(i(b(x),x)).
+
+% (N3) 4: []A -> [][]A
+all x thm(i(b(x),b(b(x)))).
+
+% (N4) B: A -> []~[]~A
+all x thm(i(x,b(n(b(n(x)))))).
+
+% (N5) K: [](A -> B) -> ([]A -> []B)
+all x all y thm(i(b(i(x,y)),i(b(x),b(y)))).
+
+% (N6) &[]: ([]A & []B) -> [](A & B)
+all x all y thm(i(a(b(x),b(y)),b(a(x,y)))).
+
+% (N7) MC: [](A v B) -> ([]A v ~[]~B)
+all x all y thm(i(b(o(x,y)),o(b(x),n(b(n(y)))))).
+
+% (N8) Mono: thm(A -> B) -> thm([]A -> []B)
+all x all y (thm(i(x,y)) -> thm(i(b(x),b(y)))).
+
+% --- Epistemic principles (K1-K8, K10) [NO K9] ---
+
+% (K1) T: KA -> A
+all x thm(i(k(x),x)).
+
+% (K2) 4: KA -> KKA
+all x thm(i(k(x),k(k(x)))).
+
+% (K3) B: A -> K~K~A
+all x thm(i(x,k(n(k(n(x)))))).
+
+% (K4) &K: (KA & KB) -> K(A & B)
+all x all y thm(i(a(k(x),k(y)),k(a(x,y)))).
+
+% (K5) K: K(A -> B) -> (KA -> KB)
+all x all y thm(i(k(i(x,y)),i(k(x),k(y)))).
+
+% (K6) Nec: thm(A) -> thm(KA)
+all x (thm(x) -> thm(k(x))).
+
+% (K7) MC: K(A v B) -> (KA v ~K~B)
+all x all y thm(i(k(o(x,y)),o(k(x),n(k(n(y)))))).
+
+% (K8) Mono: thm(A -> B) -> thm(KA -> KB)
+all x all y (thm(i(x,y)) -> thm(i(k(x),k(y)))).
+
+% (K10) A -> ~[]~KA
+all x thm(i(x,n(b(n(k(x)))))).
+
+% ==================================================
+% NEGATED CONJECTURES (all three should hold in countermodel)
+% ==================================================
+
+% FP1 fails: p -> Kp is NOT a theorem
+-(thm(i(p,k(p)))).
+
+% FP3 fails: p -> ~~Kp is NOT a theorem
+-(thm(i(p,n(n(k(p)))))).
+
+% FP4 fails: ~Kp -> ~p is NOT a theorem
+-(thm(i(n(k(p)),n(p)))).
+
+end_of_list.

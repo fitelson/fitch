@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20253633.svg)](https://doi.org/10.5281/zenodo.20253633)
 
-Prover9 / Mace4 input files that verify each of the 18 theorems of the paper
+Prover9 / Mace4 input files that verify each of the 19 theorems of the paper
 *Fitch's Paradox: An Axiomatic Approach* by Shawn Standefer and Branden Fitelson.
 
 ## Citation
@@ -49,6 +49,7 @@ BibTeX:
 | `theorem_06_verify.in` | Theorem 6  | Mace4   | Countermodel: **RM** + (K1)–(K8),(K10) + (N2)–(N8) does not prove (FP2) |
 | `theorem_07_verify.in` | Theorem 7  | Prover9 | Proof: **B** + (N2)–(N8) + (K1)–(K10) proves (FP2) |
 | `theorem_08_verify.in` | Theorem 8  | Mace4   | Countermodel: **RW** + `A→(B→A)` + (N1)–(N8) + (K1)–(K8),(K10) does not prove (FP2) |
+| `theorem_08b_verify.in`| Theorem 8b | Mace4   | Countermodel for the same logic showing it also does not prove (FP1), (FP3), or (FP4) |
 | `theorem_9_verify.in`  | Theorem 9  | Prover9 | Proof: **RM3** + congruentiality rule for K + (K1)–(K5),(K7),(K9),(K10) + (N1)–(N8) + `A→⊤` + `⊥→A` proves (FP2) |
 | `theorem_10_verify.in` | Theorem 10 | Prover9 | Proof: any logic containing the Łₙ-style axioms of Table 5 proves (FP1) |
 | `theorem_11_verify.in` | Theorem 11 | Prover9 | Proof: same setting extended to also prove (FP2) |
