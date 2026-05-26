@@ -1,5 +1,5 @@
 % ====================================================================
-% Theorem 8b (Theorem:RWWeakeningFP1) -- Mace4 verification of countermodel
+% Theorem 9 (Theorem:RWWeakeningFP1) -- Mace4 verification of countermodel
 %
 % Same logic as Theorem 8 (RW + A->(B->A) + (N1)-(N8) + (K1)-(K8),(K10)),
 % but proves the implicational forms also fail:

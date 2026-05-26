@@ -1,13 +1,13 @@
 % ====================================================================
 % Theorem 17 -- Mace4 verification of countermodel
 %
-% Positive B + (Int2)-(Int5) + (N1)-(N8) + (K1)-(K10) + box-neg-K(A & neg-KA)
+% Positive B + (Int1)-(Int3),(Int5) + (N1)-(N8) + (K1)-(K2),(K4)-(K8),(K10)
 % does NOT have neg-KA -> neg-A (FP4) as a theorem.
 % Negation is DEFINED: neg-X = i(X,f).
-% Domain: {0,...,7}  (lattice, not linearly ordered)
-% Designated (thm-true): {4,5}
-% f=0, p=1
-% Counterexample: i(i(k(1),0),i(1,0)) = i(3,0) = 2, thm(2)=F
+% Domain: {0,...,3}  (linear order: 0<1<...<3)
+% Designated (thm-true): {3}
+% f=0, p=2
+% Counterexample: i(i(k(2),0),i(2,0)) = i(2,1) = 1, thm(1)=F
 % ====================================================================
 %
 % NOTATION:
@@ -21,93 +21,63 @@
 %
 % ====================================================================
 
-assign(domain_size, 8).
+assign(domain_size, 4).
 
 formulas(assumptions).
 
 % ==================================================
-% HARD-CODED INTERPRETATION (from theorem_17.out, 0-indexed)
+% HARD-CODED INTERPRETATION (from theorem_16.out, relabeled to 0-indexed natural order)
 % ==================================================
 
 % --- constants ---
-p = 1.
+p = 2.
 f = 0.
 
-% --- thm (unary relation): designated = {4,5} ---
+% --- thm (unary relation): designated = {3} ---
 -thm(0).
 -thm(1).
 -thm(2).
--thm(3).
- thm(4).
- thm(5).
--thm(6).
--thm(7).
+ thm(3).
 
 % --- b (box, unary function) ---
 b(0) = 0.
-b(1) = 1.
+b(1) = 0.
 b(2) = 0.
-b(3) = 0.
-b(4) = 4.
-b(5) = 5.
-b(6) = 6.
-b(7) = 0.
+b(3) = 3.
 
 % --- k (knowledge, unary function) ---
 k(0) = 0.
-k(1) = 2.
-k(2) = 2.
+k(1) = 1.
+k(2) = 1.
 k(3) = 3.
-k(4) = 4.
-k(5) = 5.
-k(6) = 7.
-k(7) = 7.
 
 % --- i (implication, binary function) ---
-%        0  1  2  3  4  5  6  7
-i(0,0) = 4. i(0,1) = 4. i(0,2) = 4. i(0,3) = 4. i(0,4) = 4. i(0,5) = 4. i(0,6) = 4. i(0,7) = 4.
-i(1,0) = 0. i(1,1) = 5. i(1,2) = 2. i(1,3) = 3. i(1,4) = 4. i(1,5) = 5. i(1,6) = 4. i(1,7) = 7.
-i(2,0) = 3. i(2,1) = 4. i(2,2) = 4. i(2,3) = 3. i(2,4) = 4. i(2,5) = 4. i(2,6) = 4. i(2,7) = 4.
-i(3,0) = 2. i(3,1) = 2. i(3,2) = 2. i(3,3) = 4. i(3,4) = 4. i(3,5) = 2. i(3,6) = 4. i(3,7) = 4.
-i(4,0) = 0. i(4,1) = 2. i(4,2) = 2. i(4,3) = 3. i(4,4) = 4. i(4,5) = 2. i(4,6) = 6. i(4,7) = 7.
-i(5,0) = 0. i(5,1) = 1. i(5,2) = 2. i(5,3) = 3. i(5,4) = 4. i(5,5) = 5. i(5,6) = 6. i(5,7) = 7.
-i(6,0) = 0. i(6,1) = 2. i(6,2) = 2. i(6,3) = 3. i(6,4) = 4. i(6,5) = 2. i(6,6) = 4. i(6,7) = 7.
-i(7,0) = 0. i(7,1) = 2. i(7,2) = 2. i(7,3) = 3. i(7,4) = 4. i(7,5) = 2. i(7,6) = 4. i(7,7) = 4.
+%        0  1  2  3
+i(0,0) = 3. i(0,1) = 3. i(0,2) = 3. i(0,3) = 3.
+i(1,0) = 2. i(1,1) = 3. i(1,2) = 3. i(1,3) = 3.
+i(2,0) = 1. i(2,1) = 1. i(2,2) = 3. i(2,3) = 3.
+i(3,0) = 0. i(3,1) = 1. i(3,2) = 2. i(3,3) = 3.
 
-% --- a (conjunction = meet) ---
-%        0  1  2  3  4  5  6  7
-a(0,0) = 0. a(0,1) = 0. a(0,2) = 0. a(0,3) = 0. a(0,4) = 0. a(0,5) = 0. a(0,6) = 0. a(0,7) = 0.
-a(1,0) = 0. a(1,1) = 1. a(1,2) = 2. a(1,3) = 0. a(1,4) = 1. a(1,5) = 1. a(1,6) = 1. a(1,7) = 2.
-a(2,0) = 0. a(2,1) = 2. a(2,2) = 2. a(2,3) = 0. a(2,4) = 2. a(2,5) = 2. a(2,6) = 2. a(2,7) = 2.
-a(3,0) = 0. a(3,1) = 0. a(3,2) = 0. a(3,3) = 3. a(3,4) = 3. a(3,5) = 0. a(3,6) = 3. a(3,7) = 3.
-a(4,0) = 0. a(4,1) = 1. a(4,2) = 2. a(4,3) = 3. a(4,4) = 4. a(4,5) = 5. a(4,6) = 6. a(4,7) = 7.
-a(5,0) = 0. a(5,1) = 1. a(5,2) = 2. a(5,3) = 0. a(5,4) = 5. a(5,5) = 5. a(5,6) = 1. a(5,7) = 2.
-a(6,0) = 0. a(6,1) = 1. a(6,2) = 2. a(6,3) = 3. a(6,4) = 6. a(6,5) = 1. a(6,6) = 6. a(6,7) = 7.
-a(7,0) = 0. a(7,1) = 2. a(7,2) = 2. a(7,3) = 3. a(7,4) = 7. a(7,5) = 2. a(7,6) = 7. a(7,7) = 7.
+% --- a (conjunction) = min, o (disjunction) = max from linear order 0<1<...<3 ---
+a(0,0) = 0. a(0,1) = 0. a(0,2) = 0. a(0,3) = 0.
+a(1,0) = 0. a(1,1) = 1. a(1,2) = 1. a(1,3) = 1.
+a(2,0) = 0. a(2,1) = 1. a(2,2) = 2. a(2,3) = 2.
+a(3,0) = 0. a(3,1) = 1. a(3,2) = 2. a(3,3) = 3.
 
-% --- o (disjunction = join) ---
-%        0  1  2  3  4  5  6  7
-o(0,0) = 0. o(0,1) = 1. o(0,2) = 2. o(0,3) = 3. o(0,4) = 4. o(0,5) = 5. o(0,6) = 6. o(0,7) = 7.
-o(1,0) = 1. o(1,1) = 1. o(1,2) = 1. o(1,3) = 6. o(1,4) = 4. o(1,5) = 5. o(1,6) = 6. o(1,7) = 6.
-o(2,0) = 2. o(2,1) = 1. o(2,2) = 2. o(2,3) = 7. o(2,4) = 4. o(2,5) = 5. o(2,6) = 6. o(2,7) = 7.
-o(3,0) = 3. o(3,1) = 6. o(3,2) = 7. o(3,3) = 3. o(3,4) = 4. o(3,5) = 4. o(3,6) = 6. o(3,7) = 7.
-o(4,0) = 4. o(4,1) = 4. o(4,2) = 4. o(4,3) = 4. o(4,4) = 4. o(4,5) = 4. o(4,6) = 4. o(4,7) = 4.
-o(5,0) = 5. o(5,1) = 5. o(5,2) = 5. o(5,3) = 4. o(5,4) = 4. o(5,5) = 5. o(5,6) = 4. o(5,7) = 4.
-o(6,0) = 6. o(6,1) = 6. o(6,2) = 6. o(6,3) = 6. o(6,4) = 4. o(6,5) = 4. o(6,6) = 6. o(6,7) = 6.
-o(7,0) = 7. o(7,1) = 6. o(7,2) = 7. o(7,3) = 7. o(7,4) = 4. o(7,5) = 4. o(7,6) = 6. o(7,7) = 7.
+o(0,0) = 0. o(0,1) = 1. o(0,2) = 2. o(0,3) = 3.
+o(1,0) = 1. o(1,1) = 1. o(1,2) = 2. o(1,3) = 3.
+o(2,0) = 2. o(2,1) = 2. o(2,2) = 2. o(2,3) = 3.
+o(3,0) = 3. o(3,1) = 3. o(3,2) = 3. o(3,3) = 3.
 
 % ==================================================
-% LATTICE CONSTRAINTS (a=meet, o=join)
+% LINEAR ORDER CONSTRAINTS (a=min, o=max)
 % ==================================================
 
-all x (a(x,x) = x).
-all x (o(x,x) = x).
+all x all y (a(x,y) = x | a(x,y) = y).
 all x all y (a(x,y) = a(y,x)).
-all x all y (o(x,y) = o(y,x)).
-all x all y all z (a(x,a(y,z)) = a(a(x,y),z)).
-all x all y all z (o(x,o(y,z)) = o(o(x,y),z)).
-all x all y (a(x,o(x,y)) = x).
-all x all y (o(x,a(x,y)) = x).
+all x all y (a(x,y) = x -> o(x,y) = y).
+all x all y (a(x,y) = y -> o(x,y) = x).
+all x all y all z ((a(x,y) = x & a(y,z) = y) -> a(x,z) = x).
 
 % ==================================================
 % AXIOMS TO VERIFY
@@ -136,7 +106,7 @@ all x all y all z thm(i(a(i(x,z),i(y,z)),i(o(x,y),z))).
 % (B6) A & (B v C) -> (A & B) v (A & C)
 all x all y all z thm(i(a(x,o(y,z)),o(a(x,y),a(x,z)))).
 
-% --- Positive B: rules ---
+% --- Positive B: rules (no B10/rule contraposition) ---
 
 % (B8) Modus ponens
 all x all y ((thm(x) & thm(i(x,y))) -> thm(y)).
@@ -150,16 +120,16 @@ all x all y all z (thm(i(x,y)) -> thm(i(i(z,x),i(z,y)))).
 % (B12) Rule suffixing
 all x all y all z (thm(i(x,y)) -> thm(i(i(y,z),i(x,z)))).
 
-% --- Intuitionistic axioms (Int2-Int5) [NO Int1/Weakening] ---
+% --- Intuitionistic axioms ---
+
+% (Int1) Weakening: A -> (B -> A)
+all x all y thm(i(x,i(y,x))).
 
 % (Int2) Suffixing: (A -> B) -> ((B -> C) -> (A -> C))
 all x all y all z thm(i(i(x,y),i(i(y,z),i(x,z)))).
 
 % (Int3) Permutation: (A -> (B -> C)) -> (B -> (A -> C))
 all x all y all z thm(i(i(x,i(y,z)),i(y,i(x,z)))).
-
-% (Int4) Contraction: (A -> (A -> B)) -> (A -> B)
-all x all y thm(i(i(x,i(x,y)),i(x,y))).
 
 % (Int5) EFQ: f -> A
 all x thm(i(f,x)).
@@ -190,16 +160,13 @@ all x all y thm(i(b(o(x,y)),o(b(x),i(b(i(y,f)),f)))).
 % (N8) Mono: thm(A -> B) -> thm([]A -> []B)
 all x all y (thm(i(x,y)) -> thm(i(b(x),b(y)))).
 
-% --- Epistemic principles (K1-K10) [negation = i(X,f)] ---
+% --- Epistemic principles (K1-K2, K4-K8, K10) [NO K3, NO K9] ---
 
 % (K1) T: KA -> A
 all x thm(i(k(x),x)).
 
 % (K2) 4: KA -> KKA
 all x thm(i(k(x),k(k(x)))).
-
-% (K3) B: A -> K((K(A -> f)) -> f)
-all x thm(i(x,k(i(k(i(x,f)),f)))).
 
 % (K4) &K: (KA & KB) -> K(A & B)
 all x all y thm(i(a(k(x),k(y)),k(a(x,y)))).
@@ -216,20 +183,15 @@ all x all y thm(i(k(o(x,y)),o(k(x),i(k(i(y,f)),f)))).
 % (K8) Mono: thm(A -> B) -> thm(KA -> KB)
 all x all y (thm(i(x,y)) -> thm(i(k(x),k(y)))).
 
-% (K9) []((KA & (KA -> f)) -> f)
-all x thm(b(i(a(k(x),i(k(x),f)),f))).
-
 % (K10) A -> ([](KA -> f) -> f)
 all x thm(i(x,i(b(i(k(x),f)),f))).
-
-% --- Additional axiom: [](K(A & (KA -> f)) -> f) ---
-all x thm(b(i(k(a(x,i(k(x),f))),f))).
 
 % ==================================================
 % NEGATED CONJECTURE (should hold in countermodel)
 % ==================================================
 
 % FP4 fails: (KA -> f) -> (A -> f) is NOT a theorem
+% i.e., neg-Kp -> neg-p with defined negation
 -(thm(i(i(k(p),f),i(p,f)))).
 
 end_of_list.

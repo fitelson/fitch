@@ -1,10 +1,10 @@
 % ====================================================================
 % Theorem 13 -- Mace4 verification of countermodel
 %
-% LN + (N1)-(N8) + (K1)-(K2),(K4)-(K8),(K10) does NOT have A -> KA (FP1) as a theorem.
-% Domain: {0,...,3}
-% Designated (thm-true): {3}  (linear order: 0<1<...<3)
-% Counterexample: p=2, i(p,k(p)) = i(2,1) = 2, thm(2)=F
+% LN + (N1)-(N8) + (K1)-(K4),(K6)-(K8),(K10) does NOT have A -> KA (FP1) as a theorem.
+% Domain: {0,...,4}
+% Designated (thm-true): {4}  (linear order: 0<1<...<4)
+% Counterexample: p=2, i(p,k(p)) = i(2,1) = 3, thm(3)=F
 % ====================================================================
 %
 % NOTATION:
@@ -18,58 +18,65 @@
 %
 % ====================================================================
 
-assign(domain_size, 4).
+assign(domain_size, 5).
 
 formulas(assumptions).
 
 % ==================================================
-% HARD-CODED INTERPRETATION (from theorem_13.out, relabeled to natural order)
+% HARD-CODED INTERPRETATION (from theorem_12.out, relabeled to natural order)
 % ==================================================
 
 % --- constant p ---
 p = 2.
 
-% --- thm (unary relation): designated = {3} ---
+% --- thm (unary relation): designated = {4} ---
 -thm(0).
 -thm(1).
 -thm(2).
- thm(3).
+-thm(3).
+ thm(4).
 
 % --- n (negation, unary function) ---
-n(0) = 3.
-n(1) = 2.
-n(2) = 1.
-n(3) = 0.
+n(0) = 4.
+n(1) = 3.
+n(2) = 2.
+n(3) = 1.
+n(4) = 0.
 
 % --- b (box, unary function) ---
 b(0) = 0.
 b(1) = 0.
 b(2) = 0.
-b(3) = 3.
+b(3) = 0.
+b(4) = 4.
 
 % --- k (knowledge, unary function) ---
 k(0) = 0.
 k(1) = 1.
 k(2) = 1.
 k(3) = 3.
+k(4) = 4.
 
 % --- i (implication, binary function) ---
-%        0  1  2  3
-i(0,0) = 3. i(0,1) = 3. i(0,2) = 3. i(0,3) = 3.
-i(1,0) = 2. i(1,1) = 3. i(1,2) = 3. i(1,3) = 3.
-i(2,0) = 1. i(2,1) = 2. i(2,2) = 3. i(2,3) = 3.
-i(3,0) = 0. i(3,1) = 1. i(3,2) = 2. i(3,3) = 3.
+%        0  1  2  3  4
+i(0,0) = 4. i(0,1) = 4. i(0,2) = 4. i(0,3) = 4. i(0,4) = 4.
+i(1,0) = 3. i(1,1) = 4. i(1,2) = 4. i(1,3) = 4. i(1,4) = 4.
+i(2,0) = 2. i(2,1) = 3. i(2,2) = 4. i(2,3) = 4. i(2,4) = 4.
+i(3,0) = 1. i(3,1) = 2. i(3,2) = 3. i(3,3) = 4. i(3,4) = 4.
+i(4,0) = 0. i(4,1) = 1. i(4,2) = 2. i(4,3) = 3. i(4,4) = 4.
 
-% --- a (conjunction) = min, o (disjunction) = max from linear order 0<1<...<3 ---
-a(0,0) = 0. a(0,1) = 0. a(0,2) = 0. a(0,3) = 0.
-a(1,0) = 0. a(1,1) = 1. a(1,2) = 1. a(1,3) = 1.
-a(2,0) = 0. a(2,1) = 1. a(2,2) = 2. a(2,3) = 2.
-a(3,0) = 0. a(3,1) = 1. a(3,2) = 2. a(3,3) = 3.
+% --- a (conjunction) = min, o (disjunction) = max from linear order 0<1<...<4 ---
+a(0,0) = 0. a(0,1) = 0. a(0,2) = 0. a(0,3) = 0. a(0,4) = 0.
+a(1,0) = 0. a(1,1) = 1. a(1,2) = 1. a(1,3) = 1. a(1,4) = 1.
+a(2,0) = 0. a(2,1) = 1. a(2,2) = 2. a(2,3) = 2. a(2,4) = 2.
+a(3,0) = 0. a(3,1) = 1. a(3,2) = 2. a(3,3) = 3. a(3,4) = 3.
+a(4,0) = 0. a(4,1) = 1. a(4,2) = 2. a(4,3) = 3. a(4,4) = 4.
 
-o(0,0) = 0. o(0,1) = 1. o(0,2) = 2. o(0,3) = 3.
-o(1,0) = 1. o(1,1) = 1. o(1,2) = 2. o(1,3) = 3.
-o(2,0) = 2. o(2,1) = 2. o(2,2) = 2. o(2,3) = 3.
-o(3,0) = 3. o(3,1) = 3. o(3,2) = 3. o(3,3) = 3.
+o(0,0) = 0. o(0,1) = 1. o(0,2) = 2. o(0,3) = 3. o(0,4) = 4.
+o(1,0) = 1. o(1,1) = 1. o(1,2) = 2. o(1,3) = 3. o(1,4) = 4.
+o(2,0) = 2. o(2,1) = 2. o(2,2) = 2. o(2,3) = 3. o(2,4) = 4.
+o(3,0) = 3. o(3,1) = 3. o(3,2) = 3. o(3,3) = 3. o(3,4) = 4.
+o(4,0) = 4. o(4,1) = 4. o(4,2) = 4. o(4,3) = 4. o(4,4) = 4.
 
 % ==================================================
 % LINEAR ORDER CONSTRAINTS (a=min, o=max)
@@ -171,7 +178,7 @@ all x all y thm(i(b(o(x,y)),o(b(x),n(b(n(y)))))).
 % (N8) Mono: thm(A -> B) -> thm([]A -> []B)
 all x all y (thm(i(x,y)) -> thm(i(b(x),b(y)))).
 
-% --- Epistemic principles (K1-K2, K4-K8, K10) [NO K3, NO K9] ---
+% --- Epistemic principles (K1-K4, K6-K8, K10) [NO K5, NO K9] ---
 
 % (K1) T: KA -> A
 all x thm(i(k(x),x)).
@@ -179,11 +186,11 @@ all x thm(i(k(x),x)).
 % (K2) 4: KA -> KKA
 all x thm(i(k(x),k(k(x)))).
 
+% (K3) B: A -> K~K~A
+all x thm(i(x,k(n(k(n(x)))))).
+
 % (K4) &K: (KA & KB) -> K(A & B)
 all x all y thm(i(a(k(x),k(y)),k(a(x,y)))).
-
-% (K5) K: K(A -> B) -> (KA -> KB)
-all x all y thm(i(k(i(x,y)),i(k(x),k(y)))).
 
 % (K6) Nec: thm(A) -> thm(KA)
 all x (thm(x) -> thm(k(x))).

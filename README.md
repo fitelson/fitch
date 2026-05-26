@@ -49,17 +49,17 @@ BibTeX:
 | `theorem_06_verify.in` | Theorem 6  | Mace4   | Countermodel: **RM** + (K1)–(K8),(K10) + (N2)–(N8) does not prove (FP2) |
 | `theorem_07_verify.in` | Theorem 7  | Prover9 | Proof: **B** + (N2)–(N8) + (K1)–(K10) proves (FP2) |
 | `theorem_08_verify.in` | Theorem 8  | Mace4   | Countermodel: **RW** + `A→(B→A)` + (N1)–(N8) + (K1)–(K8),(K10) does not prove (FP2) |
-| `theorem_08b_verify.in`| Theorem 8b | Mace4   | Countermodel for the same logic showing it also does not prove (FP1), (FP3), or (FP4) |
-| `theorem_9_verify.in`  | Theorem 9  | Prover9 | Proof: **RM3** + congruentiality rule for K + (K1)–(K5),(K7),(K9),(K10) + (N1)–(N8) + `A→⊤` + `⊥→A` proves (FP2) |
-| `theorem_10_verify.in` | Theorem 10 | Prover9 | Proof: any logic containing the Łₙ-style axioms of Table 5 proves (FP1) |
-| `theorem_11_verify.in` | Theorem 11 | Prover9 | Proof: same setting extended to also prove (FP2) |
-| `theorem_12_verify.in` | Theorem 12 | Mace4   | Countermodel: **Łₙ** + (N1)–(N8) + (K1)–(K4),(K6)–(K8),(K10) does not prove (FP1) |
-| `theorem_13_verify.in` | Theorem 13 | Mace4   | Countermodel: **Łₙ** + (N1)–(N8) + (K1)–(K2),(K4)–(K8),(K10) does not prove (FP1) |
-| `theorem_14_verify.in` | Theorem 14 | Prover9 | Proof: in extensions of **Łₙ** with (K1), absence of (FP1) implies absence of (FP2) |
-| `theorem_15_verify.in` | Theorem 15 | Mace4   | Countermodel: **HYPE** + (N1)–(N8) + (K1)–(K8),(K10) does not prove (FP1)–(FP4) |
-| `theorem_16_verify.in` | Theorem 16 | Mace4   | Countermodel: positive **B** + (Int1)–(Int3),(Int5) + (N1)–(N8) + (K1)–(K2),(K4)–(K8),(K10) does not prove (FP4) |
-| `theorem_17_verify.in` | Theorem 17 | Mace4   | Countermodel: **B** + (Int2)–(Int5) + (N1)–(N8) + (K1)–(K10) + `□¬K(A∧¬KA)` does not prove (FP4) |
-| `theorem_18_verify.in` | Theorem 18 | Mace4   | Countermodel: **B** + (Int4)–(Int5) + (N1)–(N8) + (K1)–(K10) + `A→(B→B)` + `□¬K(A∧¬KA)` does not prove (FP4) |
+| `theorem_09_verify.in` | Theorem 9  | Mace4   | Countermodel for the same logic showing it also does not prove (FP1), (FP3), or (FP4) |
+| `theorem_10_verify.in` | Theorem 10 | Prover9 | Proof: **RM3** + congruentiality rule for K + (K1)–(K5),(K7),(K9),(K10) + (N1)–(N8) + `A→⊤` + `⊥→A` proves (FP2) |
+| `theorem_11_verify.in` | Theorem 11 | Prover9 | Proof: any logic containing the Łₙ-style axioms of Table 5 proves (FP1) |
+| `theorem_12_verify.in` | Theorem 12 | Prover9 | Proof: same setting extended to also prove (FP2) |
+| `theorem_13_verify.in` | Theorem 13 | Mace4   | Countermodel: **Łₙ** + (N1)–(N8) + (K1)–(K4),(K6)–(K8),(K10) does not prove (FP1) |
+| `theorem_14_verify.in` | Theorem 14 | Mace4   | Countermodel: **Łₙ** + (N1)–(N8) + (K1)–(K2),(K4)–(K8),(K10) does not prove (FP1) |
+| `theorem_15_verify.in` | Theorem 15 | Prover9 | Proof: in extensions of **Łₙ** with (K1), absence of (FP1) implies absence of (FP2) |
+| `theorem_16_verify.in` | Theorem 16 | Mace4   | Countermodel: **HYPE** + (N1)–(N8) + (K1)–(K8),(K10) does not prove (FP1)–(FP4) |
+| `theorem_17_verify.in` | Theorem 17 | Mace4   | Countermodel: positive **B** + (Int1)–(Int3),(Int5) + (N1)–(N8) + (K1)–(K2),(K4)–(K8),(K10) does not prove (FP4) |
+| `theorem_18_verify.in` | Theorem 18 | Mace4   | Countermodel: **B** + (Int2)–(Int5) + (N1)–(N8) + (K1)–(K10) + `□¬K(A∧¬KA)` does not prove (FP4) |
+| `theorem_19_verify.in` | Theorem 19 | Mace4   | Countermodel: **B** + (Int4)–(Int5) + (N1)–(N8) + (K1)–(K10) + `A→(B→B)` + `□¬K(A∧¬KA)` does not prove (FP4) |
 
 (FP1) = `A → KA`, (FP2) = `¬A ∨ KA`, (FP3) = `A → ¬¬KA`, (FP4) = `¬KA → ¬A`.
 
